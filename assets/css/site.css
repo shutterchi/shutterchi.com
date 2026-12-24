@@ -1,0 +1,730 @@
+/* Shutterchi — shared styles for every page */
+
+@font-face {
+  font-family: "Catamaran";
+  src: url("/assets/fonts/catamaran-var.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter-var.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font: "Catamaran", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #000;
+  --text: #5a5a5a;
+  --black-1: rgba(0, 0, 0, .1);
+  --black-4: rgba(0, 0, 0, .4);
+  --black-6: rgba(0, 0, 0, .6);
+  --black-7: rgba(0, 0, 0, .7);
+  --black-8: rgba(0, 0, 0, .8);
+  --line: #d0d0d0;
+  --navy: #052861;
+  --blue-0: #3f84f3;
+  --orange: #ff9d00;
+
+  --hero-h: 720px;
+  --avatar: 128px;
+  --title-pad: 64px;
+
+  /* Same curve as the Figma site's "Ease out" */
+  --ease-out: cubic-bezier(0, 0, .58, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: inherit; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Navigation ---------- */
+
+.nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  height: 60px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;   /* Figma: 16 between shutterchi.com and the icons */
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .2);
+}
+
+.nav__name {
+  width: 105px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--black-6);
+  white-space: nowrap;
+}
+
+.nav__links { display: flex; align-items: center; gap: 14px; }
+
+.nav__btn {
+  position: relative;
+  display: flex;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--black-1);
+  transition: background-color .2s ease;
+}
+:where(html:not(.touch)) .nav__btn:hover, .nav__btn:focus-visible { background: rgba(0, 0, 0, .18); }
+.nav__btn svg { width: 24px; height: 24px; }
+
+.nav__tip {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translate(-50%, -4px);
+  padding: 2.5px 10px;
+  border-radius: 7.6px;
+  background: #000;
+  color: #fff;
+  font-family: "Inter", var(--font);
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+:where(html:not(.touch)) .nav__btn:hover .nav__tip,
+.nav__btn:focus-visible .nav__tip { opacity: 1; transform: translate(-50%, 0); }
+
+.nav__top { display: contents; }
+.nav__menu-btn { display: none; }
+.nav__drawer { display: none; }
+
+/* ---------- Hero + page title ---------- */
+
+.page { position: relative; }
+
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: var(--hero-h);
+  overflow: hidden;
+}
+.hero img {
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  height: calc(var(--hero-h) * 840 / 720);
+  object-fit: cover;
+  /* Home: pinned to the bottom-left corner. When the screen is wider than the photo,
+     it grows upwards and only the top is cropped. */
+  object-position: 0 100%;
+}
+
+/* Hero colour tint, drawn over the photo so it stretches with the visible area.
+   Same colours, angle and opacity as the gradient fill on the hero photo in Figma. */
+.hero__media { position: relative; display: inline-block; vertical-align: top; min-width: 100%; }
+.hero__media img { display: block; }
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-tint) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.hero--photography { --hero-tint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='50' x2='100' y2='50' gradientTransform='matrix(0.94455 0.89360 -0.89360 3.30398 46.5410 -158.0442)'%3E%3Cstop offset='0' stop-color='%23f19a0e'/%3E%3Cstop offset='1' stop-color='%23052861'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23g)' fill-opacity='.64'/%3E%3C/svg%3E"); }
+.hero--video { --hero-tint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='50' x2='100' y2='50' gradientTransform='matrix(0.94455 0.89360 -0.89360 3.30398 46.5410 -158.0442)'%3E%3Cstop offset='0' stop-color='%23a24e00'/%3E%3Cstop offset='1' stop-color='%230a5e75'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23g)' fill-opacity='.32'/%3E%3C/svg%3E"); }
+@media (max-width: 640px) {
+  .hero--photography { --hero-tint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='50' x2='100' y2='50' gradientTransform='matrix(0.36947 0.86875 -1.92972 2.21930 98.3374 -103.9094)'%3E%3Cstop offset='0' stop-color='%23f19a0e'/%3E%3Cstop offset='1' stop-color='%23052861'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23g)' fill-opacity='.64'/%3E%3C/svg%3E"); }
+}
+
+/* Photography and Video: the photo box follows the hero photo's size in Figma
+   (Desktop 1280×840, Tablet 800×840, Mobile 502×480 / 375×440), filled and centred like Figma's "Fill". */
+.hero--photography .hero__media, .hero--video .hero__media { width: 100%; }
+.hero--photography img, .hero--video img {
+  width: 100%;
+  min-width: 0;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+@media (max-width: 1127px) {
+  .hero--photography img, .hero--video img { height: 840px; }
+}
+@media (max-width: 640px) {
+  .hero--photography .hero__media { width: calc(100vw * 502 / 375); }
+  .hero--photography img { height: 480px; }
+  .hero--video img { height: 440px; }
+}
+
+.page-title {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: calc(var(--hero-h) - var(--avatar) / 2);
+  padding-right: var(--title-pad);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-title__avatar {
+  width: var(--avatar);
+  height: var(--avatar);
+  border-radius: calc(var(--avatar) * .375);
+  object-fit: cover;
+  box-shadow:
+    0 0 29.9px rgba(0, 0, 0, .12), 0 0 15.6px rgba(0, 0, 0, .14),
+    0 0 8.1px rgba(0, 0, 0, .14), 0 0 3.9px rgba(0, 0, 0, .14),
+    0 0 1.5px rgba(0, 0, 0, .15);
+}
+
+/* The photo leads home, also when it sits in the header */
+.page-title__home { position: relative; flex: none; display: block; border-radius: calc(var(--avatar) * .375); -webkit-tap-highlight-color: transparent; }
+.page-title__home img { display: block; }
+.page-title__home::after { content: ""; position: absolute; inset: -8%; }
+.page-title__home:focus-visible { outline: 3px solid #f19a0e; outline-offset: 3px; }
+
+.page-title__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 32px;
+  letter-spacing: 4px;
+  white-space: nowrap;
+}
+.page-title__name { color: #fff; text-transform: uppercase; }
+.page-title__sub {
+  background: linear-gradient(93.4deg, var(--orange) 10%, var(--blue-0) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Body sections ---------- */
+
+.body {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  padding: 64px 0 32px;
+}
+
+.section {
+  padding: 80px 40px;
+  display: flex;
+  justify-content: center;
+}
+.section__inner {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+}
+
+.title-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.title-box h2 {
+  font-size: 36px;
+  line-height: 1.64;
+  letter-spacing: -.4px;
+}
+.title-box p {
+  max-width: 500px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text);
+}
+
+/* About */
+.about { padding: 16px 40px 40px; }
+.about .section__inner { max-width: 800px; gap: 16px; }
+
+.stats {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+.stat { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.stat b {
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 36px;
+  letter-spacing: -.03em;
+  color: var(--black-7);
+}
+.stat span { font-size: 15px; line-height: 19px; color: var(--black-4); }
+
+.brief { width: 100%; font-size: 16px; line-height: 24px; color: var(--text); }
+
+/* Featured work cards */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+.card {
+  width: 510px;
+  border-radius: 25px;
+  overflow: hidden;
+  padding-bottom: 32px;
+  box-shadow:
+    0 51px 33px rgba(0, 0, 0, .03), 0 23.6px 14.9px rgba(0, 0, 0, .03),
+    0 13.5px 7.8px rgba(0, 0, 0, .03), 0 8.2px 4px rgba(0, 0, 0, .04),
+    0 4.9px 1.9px rgba(0, 0, 0, .04), 0 2.7px .7px rgba(0, 0, 0, .03),
+    0 1.2px .2px rgba(0, 0, 0, .03);
+}
+.card--green { background: #f1fdf1; --card-ink: #107010; }
+.card--lilac { background: #f9f1fd; --card-ink: #501070; }
+.card--sand  { background: #fdf9f1; --card-ink: #705010; }
+.card--blue  { background: #f1f6fd; --card-ink: #103870; }
+
+.card__collage { width: 100%; height: auto; aspect-ratio: 1020 / 786; }
+
+/* The collage builds itself up, picture by picture (assets/js/cards.js); the canvas sits on top of the normal picture until it is done */
+.card[data-build] { position: relative; }
+.card__build { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 510 / 393; pointer-events: none; transition: opacity .35s linear; }
+.card__build.is-gone { opacity: 0; }
+.is-building .card__collage { opacity: 0; }
+
+.card__content {
+  margin-top: 8px;
+  padding: 0 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card__content h3 {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: -.4px;
+  color: var(--card-ink);
+}
+.card__content p { font-size: 16px; line-height: 24px; color: var(--text); }
+
+.btn {
+  align-self: flex-end;
+  height: 48px;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .04)) drop-shadow(0 2px 4px rgba(0, 0, 0, .08)) drop-shadow(0 2px 2px rgba(0, 0, 0, .12));
+  transition: background-color .38s var(--ease-out), color .38s var(--ease-out);
+}
+.btn svg { width: 24px; height: 24px; }
+/* The product's logo in front of the text (_build/brand_marks.py) */
+.btn .mark { flex: none; margin-right: 4px; }
+.btn .mark path { transition: stroke .38s var(--ease-out), fill .38s var(--ease-out); }
+.btn .mark--newroots { width: auto; height: 26px; }
+.btn .mark--newroots path { fill: #1b365a; }
+.btn .mark--relotrack { width: auto; height: 28px; }
+.mark--relotrack path { fill: var(--c); stroke: var(--c); stroke-width: 3.5; stroke-linejoin: round; }   /* a little bolder, or the fine lines vanish at this size */
+.mark--relotrack path:nth-child(1) { --c: #0064d7; }
+.mark--relotrack path:nth-child(2) { --c: #00926e; }
+.mark--relotrack path:nth-child(3) { --c: #960796; }
+:where(html:not(.touch)) .btn:hover .mark--newroots path, .btn:is(:focus-visible, :active) .mark--newroots path { fill: #fff; }
+:where(html:not(.touch)) .btn:hover .mark--relotrack path, .btn:is(:focus-visible, :active) .mark--relotrack path { --c: #fff; }
+/* Same as the Secondary button in Figma: navy on hover, black while pressed */
+:where(html:not(.touch)) .btn:hover, .btn:focus-visible { background: var(--navy); color: #fff; }
+.btn:active { background: #000; color: #fff; transition-duration: 0s; }
+
+/* Work experience */
+.section--journey .section__inner { gap: 40px; }
+.jobs { width: 600px; max-width: 100%; list-style: none; margin: 0; padding: 0; }
+.job {
+  min-height: 88px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.job__main { display: flex; align-items: center; gap: 24px; font-size: 16px; line-height: 24px; }
+.job__year { width: 100px; flex: none; color: var(--text); white-space: nowrap; }
+.job__title { display: flex; flex-wrap: wrap; column-gap: 4px; }
+.job__title strong { font-weight: 600; letter-spacing: -.3px; }
+.job__title span { color: var(--text); }
+.job__logo { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; }
+.job__logo img { max-width: 40px; max-height: 40px; }
+
+/* Toolbox */
+.toolbox { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.tools { display: flex; flex-direction: column; align-items: center; }
+.tools h3 { font-size: 24px; line-height: 39px; }
+.tools img { height: 80px; width: auto; margin-top: -2px; object-fit: contain; }
+.tools--office img { height: 164.33px; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.contact {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  padding: 32px 32px 24px;
+  border-radius: 32px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, .16), inset 0 0 4px rgba(0, 0, 0, .24);
+}
+
+.eyebrow {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  color: var(--black-6);
+  text-transform: uppercase;
+}
+.contact__top { display: flex; justify-content: space-between; align-items: center; }
+.contact__rec { display: flex; align-items: center; gap: 8px; }
+.contact__rec i { width: 8px; height: 8px; border-radius: 50%; background: #f19a0e; }
+.contact__city--short { display: none; }
+
+.contact__heading {
+  display: flex;
+  flex-direction: column;
+  font-size: 80px;
+  line-height: 80px;
+  letter-spacing: -.025em;
+}
+.contact__heading .light { font-weight: 200; color: var(--black-6); }
+.contact__heading .bold { font-weight: 600; color: var(--black-8); }
+
+.contact__data {
+  display: flex;
+  gap: 16px;
+  border-top: 1px solid var(--black-1);
+}
+.contact__item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contact__item .value {
+  font-size: 19px;
+  line-height: 30px;
+  color: var(--black-8);
+  transition: color .2s ease;
+}
+:where(html:not(.touch)) .contact__item:hover .value, .contact__item:focus-visible .value { color: var(--blue-0); }
+
+.bottom-bar {
+  width: 100%;
+  max-width: 1200px;
+  padding: 8px 32px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.bottom-bar__left { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px; color: var(--black-6); }
+.bottom-bar__left svg { width: 28px; height: 28px; flex: none; }
+.bottom-bar__right { font-size: 12px; line-height: 15px; letter-spacing: -.24px; color: var(--black-4); white-space: nowrap; }
+
+/* ---------- Reveal animations ----------
+   Timings measured from the Figma site, frame by frame.
+   Title boxes: fade in and rise 10px over 800ms.
+   Items (cards, jobs, photos…): fade in and slide 20px sideways over 600ms,
+   from the left by default, from the right for items marked data-from="right".
+   Each element animates once, the first time it comes into view. */
+
+.js .reveal-title { opacity: 0; transform: translateY(10px); }
+.js .reveal-item { opacity: 0; transform: translateX(var(--from-x, -20px)); }
+.js .reveal-item[data-from="right"] { --from-x: 20px; }
+
+.js .reveal-title.is-in {
+  opacity: 1; transform: none;
+  transition: opacity .8s var(--ease-out) .2s, transform .8s var(--ease-out) .2s;
+}
+.js .reveal-item.is-in {
+  opacity: 1; transform: none;
+  transition: opacity .6s var(--ease-out) .1s, transform .6s var(--ease-out) .1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-title, .js .reveal-item { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1127px) {
+  :root { --avatar: 96px; }
+  .page-title__text { font-size: 24px; line-height: 24px; letter-spacing: 3px; }
+  .about .section__inner { max-width: 720px; }
+  .card { width: 100%; max-width: 560px; }
+  .card__content h3 { font-size: 22px; }
+  .stat b { font-size: 36px; }
+  .stat span { font-size: 14px; line-height: 16px; }
+}
+
+/* ---------- Compact header (hamburger) ----------
+   Below 780px the full header can't fit the docked avatar next to its buttons, so it switches earlier than the
+   rest of the mobile layout (640px). */
+
+@media (max-width: 779px) {
+  .nav {
+    top: 10px;
+    left: 8px;
+    right: 8px;
+    transform: none;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 16px;
+  }
+  .nav__top { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+  .nav__name { width: auto; line-height: 44px; }
+  .nav > .nav__links, .nav > .nav__btn { display: none; }
+
+  .nav__menu-btn {
+    position: relative;
+    display: block;
+    width: 37px;
+    height: 37px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--black-1);
+    cursor: pointer;
+    transition: transform .2s var(--ease-out);
+  }
+  .nav__menu-btn:active { transform: scale(.94); }
+  .nav__menu-btn span {
+    position: absolute;
+    left: 6.4px;
+    width: 24.2px;
+    height: 1.8px;
+    border-radius: 1px;
+    background: #000;
+    transition: transform .3s var(--ease-out), top .3s var(--ease-out);
+  }
+  .nav__menu-btn span:first-child { top: 14.5px; }
+  .nav__menu-btn span:last-child { top: 22.5px; }
+  .nav.is-open .nav__menu-btn span:first-child { top: 18.5px; transform: rotate(-45deg); }
+  .nav.is-open .nav__menu-btn span:last-child { top: 18.5px; transform: rotate(45deg); }
+
+  /* The pill grows to show the links, like the "Mobile open" state in Figma */
+  .nav__drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows .35s var(--ease-out), opacity .25s ease, visibility 0s .35s;
+  }
+  .nav.is-open .nav__drawer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows .35s var(--ease-out), opacity .25s ease .05s;
+  }
+  .nav__drawer-inner {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .nav__drawer-inner::before { content: ""; height: 0; }
+  .nav__drawer-links { display: flex; flex-direction: column; gap: 14px; }
+  .nav__drawer-inner > :last-child { margin-bottom: 8px; }
+  .nav__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--black-1);
+  }
+  .nav__row:active { background: rgba(0, 0, 0, .18); }
+  .nav__row svg { width: 24px; height: 24px; flex: none; }
+  .nav__row span {
+    padding: 2px 8.5px;
+    border-radius: 6px;
+    background: #000;
+    color: #fff;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: -.24px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  :root { --hero-h: 440px; --avatar: 64px; --title-pad: 16px; }
+
+
+  .page-title { gap: 16px; }
+  .page-title__avatar { border-radius: 22px; }
+  .page-title__text { font-size: 16px; line-height: 16px; letter-spacing: 2px; }
+
+  .section { padding: 60px 20px; }
+  .section__inner { gap: 32px; }
+  .title-box h2 { font-size: 32px; line-height: 52px; }
+  .about { padding: 16px 20px 40px; }
+
+  .stats { flex-wrap: wrap; row-gap: 24px; padding: 16px 16px; }
+  .stat { width: 50%; }
+  .stat b { font-size: 36px; line-height: 30px; min-width: 44px; }
+  .stat span { font-size: 12px; line-height: 15px; }
+  .card__content h3 { font-size: 20px; }
+
+  .card__content { padding: 0 20px; }
+  .card__content p { font-size: 16px; }
+  .btn { align-self: center; }
+
+  .jobs { width: 100%; }
+  .job { padding: 20px; align-items: center; }
+  .job__main { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .job__year { width: auto; }
+  .job__title { flex-direction: column; row-gap: 8px; }
+
+  .footer { padding: 32px 32px 24px; gap: 40px; }
+  .contact { border-radius: 24px; padding: 32px 32px 16px; gap: 40px; }
+  .contact__city--long { display: none; }
+  .contact__city--short { display: inline; }
+  .contact__heading { font-size: 36px; line-height: 48px; letter-spacing: -.02em; }
+  .contact__data { flex-direction: column; gap: 0; }
+  .contact__item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--black-1);
+  }
+  .contact__item:last-child { border-bottom: 0; }
+  .contact__item .value { font-size: 15px; line-height: 20px; }
+
+  .bottom-bar { padding: 0; }
+  .bottom-bar__left { font-size: 15px; }
+  .bottom-bar__right { font-size: 11px; }
+}
+
+/* Go back (Photography, Video and other work pages) */
+.back { padding: 0 64px; }
+.back__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 24px;
+  transition: color .38s var(--ease-out), gap .38s var(--ease-out);
+}
+.back__btn svg { width: 24px; height: 24px; }
+/* Same as the Tertiary button in Figma: blue on hover, orange while pressed */
+:where(html:not(.touch)) .back__btn:hover, .back__btn:focus-visible { color: #0e65f1; gap: 12px; }
+.back__btn:active { color: #f19a0e; }
+
+@media (max-width: 640px) { .back { padding: 0 16px; } }
+
+/* ---------- Avatar docking into the header (assets/js/dock.js) ----------
+   With the script running, the header's background is drawn behind it by two layers that can stretch and melt:
+   frosted glass, and the white shape that melts together with the avatar. */
+.has-dock .nav:not(.is-open):not(.is-closing) { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.dock-frost {
+  position: fixed; left: 0; top: 0; z-index: 48;
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(32px); backdrop-filter: blur(32px);
+  pointer-events: none;
+}
+.dock-goo { position: fixed; left: 0; right: 0; top: 0; z-index: 49; pointer-events: none; overflow: hidden; }
+.dock-goo.is-on { filter: url(#dock-goo) drop-shadow(0 8px 16px rgba(0, 0, 0, .2)); }
+.dock-goo > div { position: absolute; left: 0; top: 0; background: #fff; transform-origin: 0 0; }
+.dock-goo .dock-pill { border-radius: 24px; }
+.dock-goo:not(.is-on) .dock-pill { opacity: .5; box-shadow: 0 8px 16px rgba(0, 0, 0, .2); }
+.dock-goo .dock-bulge, .dock-goo .dock-drop, .dock-goo .dock-blob, .dock-goo .dock-cloud { opacity: 0; }
+.dock-goo .dock-bulge { border-radius: 50%; }
+.dock-goo .dock-drop { border-radius: 50% / 60% 60% 40% 40%; background: #5a76b6; }
+.dock-goo .dock-blob { background: #5a76b6; transform-origin: 50% 100%; }
+.dock-goo .dock-cloud { border-radius: 50%; background: #5a76b6; filter: blur(14px); }
+.dock-goo .dock-cloud--red { background: #a3314a; }      /* the red of the sweater */
+.dock-canvas { position: fixed; left: 0; top: 0; z-index: 49; pointer-events: none; visibility: hidden; }
+.dock-goo.is-gl.is-on { filter: none; }          /* drawn on the canvas instead */
+.dock-goo.is-hidden { visibility: hidden; }
+.dock-ghost-layer { position: fixed; inset: 0; z-index: 49; pointer-events: none; overflow: hidden; }
+.dock-ghost { position: absolute; left: 0; top: 0; object-fit: cover; opacity: 0; transform-origin: 50% 100%; }
+
+.page-title.is-melting .page-title__avatar { visibility: hidden; }
+.page-title.is-pinned { position: fixed; left: 0; top: 0; right: auto; z-index: 51; padding-right: 0; pointer-events: none; will-change: transform; }
+.page-title.is-docked .page-title__home { pointer-events: auto; }
+/* In the header, both lines take the header's grey */
+.page-title.is-docked .page-title__text { font-weight: 400; }
+.page-title.is-docked .page-title__name { color: var(--black-6); font-weight: 600; }
+.page-title.is-docked .page-title__sub { color: #666; }   /* solid grey (= black 60% on the light header) covers the gradient, so the two can fade */
+.has-dock .page-title__name, .has-dock .page-title__sub, .has-dock .page-title__text {
+  transition: color var(--dock-fade, 200ms) linear, font-weight var(--dock-fade, 200ms) linear;
+}
